@@ -1,0 +1,35 @@
+.focus-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.48fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.focus-instrument { display: flex; flex-direction: column; align-items: stretch; }
+.focus-dial { display: grid; place-items: center; padding: var(--space-7) 0 var(--space-5); }
+.focus-dial__time {
+  font-family: var(--font-mono);
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.focus-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.focus-side { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.focus-session {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2);
+  background: var(--bg-secondary);
+}
+.focus-session > svg { color: var(--accent); flex: 0 0 auto; }
+
+@media (max-width: 1080px) {
+  .focus-layout { grid-template-columns: minmax(0, 1fr); }
+  .focus-dial__time { font-size: 44px; }
+}
