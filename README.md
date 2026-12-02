@@ -2,26 +2,26 @@
 
 **Plan better. Learn smarter. Remember more. Focus deeper. Grow every day.**
 
-A local-first personal operating system for student life. StudentOS ONE is a fresh build in `D:\student os one`, independent of the older Electron StudentOS 3.5.0 at `C:\Users\hp\studentos`. That older project is untouched and remains runnable.
+A local-first personal operating system for student life. StudentOS ONE is a fresh build independent of the older Electron StudentOS 3.5.0; the older project remains runnable and untouched.
+
+> **Status:** active prototype. 21 tests pass. AI Hub deliberately shows an honest "no provider configured" state rather than invented answers.
 
 ## Stack
 
 - Vite 7, React 19, TypeScript (strict)
-- React Router 7 (hash routing), Zustand for UI state
+- React Router 7 with hash routing, Zustand for UI state
 - Dexie 4 (IndexedDB) with Zod validation at every repository boundary
-- CSS custom properties + CSS Modules-free scoped class files, no Tailwind
-- Custom SVG icons, custom SVG charts, custom spring-based liquid navigation
+- CSS custom properties, custom SVG icons and charts, spring-based liquid navigation
 - Vitest + Testing Library + fake-indexeddb; PWA via `vite-plugin-pwa`
 
 ## Run
 
-```powershell
-cd 'D:\student os one'
+```bash
 npm install
-npm run dev        # http://localhost:5173
+npm run dev      # http://localhost:5173
 ```
 
-```powershell
+```bash
 npm run check      # typecheck + tests + production build
 npm run typecheck
 npm test
@@ -29,26 +29,49 @@ npm run build
 npm run preview
 ```
 
-All data lives in the browser's IndexedDB database `studentos-one`. No account, server, or paid API is required. The app works fully offline after first load.
+All data lives in the browser's IndexedDB database `studentos-one`. No account, server or paid API is required; the app works offline after first load.
 
 ## Modules
 
 | Module | What works today |
 |---|---|
-| Home | Real greeting/date, today's plan, task completion, focus/deadline summaries, next task, upcoming tasks, recent notes, persisted widget hide/reorder |
+| Home | Real greeting/date, today's plan, task completion, focus and deadline summaries, persisted widget order |
 | Study | Subjects → chapters → topics with statuses and progress |
-| Notes | Rich-text contenteditable editor with formatting toolbar, templates, folders, search, pinning, archive, trash, debounced autosave |
-| Focus | Timestamp-anchored timer (Pomodoro, deep work, breaks, custom), pause/resume/stop/finish/skip, session history, subject linking |
-| Planner | Day timeline with empty-period toggles, week cards, month grid, agenda, weekly timetable, task/event/timetable creation |
-| AI Hub | Conversations and message history, explicit-context messaging; honest "no provider configured" state — no fabricated answers |
-| Progress | Stats and charts derived from recorded sessions, tasks, topics and reviews; deterministic insights |
-| Settings | Profile, theme, accent, motion, compactness, notification preference, focus configuration, full export, validated legacy import |
-| Global | Liquid navigation (desktop rail + mobile dock), command palette, quick capture, keyboard shortcuts, toasts, light/dark themes |
+| Notes | Rich-text editor, templates, folders, search, pinning, archive, trash, debounced autosave |
+| Focus | Timestamp-anchored Pomodoro/deep-work/break timer, pause/resume/stop, session history, subject links |
+| Planner | Day timeline, week cards, month grid, agenda, timetable, task/event creation |
+| AI Hub | Conversations and explicit-context messaging; honest no-provider state |
+| Progress | Charts derived from recorded sessions, tasks, topics and reviews |
+| Settings | Profile, theme, accent, motion, focus configuration, validated export/import |
+| Global | Liquid navigation, command palette, quick capture, keyboard shortcuts, toasts, light/dark themes |
 
-## Documentation
+## Architecture
 
-- `ARCHITECTURE.md` — layers, boundaries, extension points
-- `DESIGN_SYSTEM.md` — tokens, components, motion, reference analysis
-- `DATABASE_SCHEMA.md` — IndexedDB tables and indexes
-- `TESTING.md` — test commands and verification evidence
-- `FEATURE_STATUS.md` — honest implementation state and next task
+```mermaid
+flowchart LR
+  UI[React screens] --> S[Zustand UI state]
+  UI --> R[Repositories + Zod validation]
+  R --> DB[(Dexie / IndexedDB)]
+  UI --> X[Deterministic insights]
+  X --> DB
+```
+
+Documentation: `ARCHITECTURE.md`, `DESIGN_SYSTEM.md`, `DATABASE_SCHEMA.md`, `TESTING.md`, `FEATURE_STATUS.md`.
+
+## Known limitations
+
+- AI Hub has no provider by design; it does not generate answers without configuration.
+- Browser-only storage: clearing site data removes local records unless exported.
+- No sync or multi-device support.
+- Some modules are early prototypes; `FEATURE_STATUS.md` is the authoritative list.
+
+## Roadmap
+
+1. Provider-configured AI with explicit consent and source display.
+2. Encrypted export/import.
+3. Accessibility audit and keyboard-only pass.
+4. Reconcile scope with the other StudentOS variants.
+
+## Licence
+
+MIT. See `LICENSE`.
